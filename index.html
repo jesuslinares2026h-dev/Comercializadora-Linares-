@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>COMERCIALIZADORA LINARES | Distribuidora de Frutas y Verduras</title>
+  <meta name="claude:search" content="Catálogo en línea de una distribuidora de frutas y verduras con buscador, filtros por categoría y carrito de pedido. Muestra precios de menudeo y mayoreo (desde 50 kg) y envía el pedido por WhatsApp. Diseño en verde y naranja." />
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              DEFAULT: '#2E7D32',
+              dark: '#1B5E20',
+              light: '#E8F5E9',
+            },
+            navy: {
+              DEFAULT: '#10324E',
+              dark: '#092238',
+            },
+            citrus: {
+              DEFAULT: '#F57C00',
+              hover: '#E65100',
+              light: '#FFF3E0',
+            },
+            surface: '#F8FAF9',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-surface text-navy font-sans antialiased selection:bg-forest/20 selection:text-forest-dark">
+
+  <!-- Barra Superior Informativa -->
+  <div class="bg-navy text-white text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full font-medium">
+          <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span id="priceDateBadge">Precios actualizados: 10/12/2026</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5 font-semibold text-amber-300">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>¡Mayoreo automático a partir de 50 kg en el total de tu pedido!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado Principal Tipográfico Minimalista -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+      <!-- Identidad Tipográfica Principal -->
+      <a href="#" class="flex items-center gap-3 min-w-0 group focus:outline-none">
+        <!-- Acento geométrico minimalista bicolor (verde bosque + naranja cítrico) -->
+        <div class="flex flex-col gap-1 shrink-0" aria-hidden="true">
+          <span class="w-2 h-6 rounded-full bg-forest"></span>
+          <span class="w-2 h-2.5 rounded-full bg-citrus"></span>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-xl md:text-2xl font-black tracking-tight leading-none truncate uppercase">
+            <span class="text-navy">COMERCIALIZADORA</span>
+            <span class="text-forest">LINARES</span>
+          </h1>
+          <p class="mt-1 text-[10px] sm:text-xs font-bold tracking-[0.14em] uppercase text-slate-500 truncate">
+            DISTRIBUIDORA DE FRUTAS Y VERDURAS
+          </p>
+        </div>
+      </a>
+
+      <!-- Acciones de Encabezado -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botón Carrito -->
+        <button
+          id="scrollToCartBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-citrus text-white hover:bg-citrus-hover shadow-sm transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Pedido</span>
+          <span id="headerCartBadge" class="bg-white text-citrus-hover font-extrabold text-xs px-1.5 py-0.5 rounded-full">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Hero Compacto -->
+  <section class="bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+      <div class="rounded-2xl bg-gradient-to-br from-navy via-navy-dark to-forest-dark text-white p-5 sm:p-7 shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-semibold mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Reparto diario • Tel. y WhatsApp: 461 504 2774
+          </div>
+          <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            Frescura directa del campo a tu negocio o cocina
+          </h2>
+          <p class="mt-2 text-xs sm:text-base text-slate-200 max-w-2xl">
+            Busca entre nuestros <strong class="text-white">67 artículos</strong> actualizados al día. Al acumular <strong class="text-amber-300">50 kg o más</strong> en tu pedido total, se activa automáticamente la <strong class="text-amber-300">Tarifa de Mayoreo</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal: Catálogo con Buscador Sticky + Carrito de Pedido -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Columna del Catálogo (8 columnas en desktop) -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- Panel Sticky de Búsqueda Rápida y Filtros por Categoría -->
+        <div class="sticky top-[68px] sm:top-[74px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border-2 border-forest/20 shadow-md space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="searchInput" class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-navy">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-forest-light text-forest-dark">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </span>
+              Buscador de Artículos
+            </label>
+
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-surface px-3 py-1 rounded-full border border-slate-200/80">
+              Mostrando <strong id="visibleCount" class="text-forest-dark font-extrabold">67</strong> de <strong id="totalCount" class="text-navy font-extrabold">67</strong> artículos
+            </span>
+          </div>
+
+          <!-- Input Grande de Búsqueda -->
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Buscar fruta, verdura o chile (ej. jitomate, plátano, cilantro, papa)..."
+              class="w-full pl-12 pr-24 py-3.5 rounded-xl border-2 border-slate-300 bg-surface/60 focus:bg-white text-sm sm:text-base font-medium text-navy placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-forest/15 focus:border-forest transition"
+            />
+            <svg class="w-5 h-5 text-forest absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-xs font-bold text-navy transition cursor-pointer"
+              title="Limpiar búsqueda"
+            >
+              <span>Limpiar</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Pestañas de Categorías Combinables con Búsqueda -->
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pt-0.5 pb-1">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Tarjetas generadas dinámicamente por JS -->
+        </div>
+
+        <!-- Estado Vacío de Búsqueda -->
+        <div id="emptyCatalogState" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200/90 shadow-2xs">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-surface border border-slate-200 flex items-center justify-center text-slate-400 mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <p class="text-base font-extrabold text-navy">No encontramos artículos que coincidan con tu búsqueda</p>
+          <p id="emptySearchHint" class="text-sm text-slate-500 mt-1">Verifica la ortografía o restablece los filtros para ver los 67 artículos.</p>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-bold hover:bg-forest-dark shadow-xs transition cursor-pointer"
+          >
+            Ver todos los artículos
+          </button>
+        </div>
+      </div>
+
+      <!-- Columna del Carrito / Pedido (4 columnas en desktop) -->
+      <aside id="carritoSection" class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <!-- Encabezado del Carrito -->
+          <div class="p-4 sm:p-5 bg-navy text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <div>
+                <h3 class="font-extrabold text-base leading-tight">Tu Pedido</h3>
+                <p id="cartSummarySub" class="text-xs text-slate-300">0 productos • 0 kg</p>
+              </div>
+            </div>
+            <button
+              id="clearCartBtn"
+              type="button"
+              class="text-xs font-semibold text-slate-300 hover:text-white underline cursor-pointer"
+            >
+              Vaciar
+            </button>
+          </div>
+
+          <!-- Barra de Progreso hacia 50 kg (Mayoreo) -->
+          <div class="p-4 bg-surface border-b border-slate-200/80">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span id="wholesaleStatusLabel" class="text-navy">TARIFA ACTUAL: MENUDEO</span>
+              <span id="wholesaleKgCounter" class="text-forest-dark">0 / 50 kg</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div
+                id="wholesaleProgressBar"
+                class="h-full bg-citrus transition-all duration-300 rounded-full"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p id="wholesaleMessage" class="mt-2 text-xs font-medium text-slate-600">
+              Te faltan <strong class="text-navy">50 kg</strong> para activar precios de <strong class="text-forest-dark">MAYOREO</strong>.
+            </p>
+          </div>
+
+          <!-- Lista de Artículos en el Carrito -->
+          <div id="cartItemsContainer" class="p-4 max-h-80 overflow-y-auto divide-y divide-slate-100">
+            <div id="emptyCartMessage" class="py-8 text-center">
+              <p class="text-sm font-semibold text-slate-600">Tu carrito está vacío</p>
+              <p class="text-xs text-slate-400 mt-1">Agrega frutas o verduras desde el catálogo para armar tu pedido.</p>
+            </div>
+          </div>
+
+          <!-- Totales y Ahorro por Mayoreo -->
+          <div class="p-4 sm:p-5 bg-surface border-t border-slate-200/80 space-y-2">
+            <div id="savingsRow" class="hidden flex items-center justify-between text-xs sm:text-sm font-bold text-forest-dark bg-forest-light px-3 py-2 rounded-xl">
+              <span>Ahorro por Mayoreo:</span>
+              <span id="savingsAmount">$0.00</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-slate-600">
+              <span>Peso / Cantidad total:</span>
+              <span id="totalUnitsDisplay" class="font-bold text-navy">0.0 kg/u</span>
+            </div>
+            <div class="flex items-center justify-between text-lg font-black text-navy pt-1 border-t border-slate-200">
+              <span>Total estimado:</span>
+              <span id="grandTotalDisplay" class="text-forest-dark">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Formulario Breve para Envío por WhatsApp -->
+          <form id="whatsappOrderForm" class="p-4 sm:p-5 space-y-3 border-t border-slate-200/80 bg-white">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Datos para entrega</h4>
+
+            <div>
+              <label for="customerName" class="block text-xs font-semibold text-navy mb-1">Nombre o Negocio *</label>
+              <input
+                id="customerName"
+                type="text"
+                required
+                placeholder="Ej. Cocina Económica Doña Mary"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="customerAddress" class="block text-xs font-semibold text-navy mb-1">Dirección de entrega *</label>
+              <input
+                id="customerAddress"
+                type="text"
+                required
+                placeholder="Calle, número, colonia..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="orderNotes" class="block text-xs font-semibold text-navy mb-1">Notas (opcional)</label>
+              <input
+                id="orderNotes"
+                type="text"
+                placeholder="Horario preferido, madurez, factura..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest focus:border-forest"
+              />
+            </div>
+
+            <div id="orderFeedbackMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200"></div>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-forest hover:bg-forest-dark text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.483 1.336 5.002L2 22l5.164-1.355a9.923 9.923 0 004.867 1.242h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.664-1.038-5.169-2.922-7.053A9.907 9.907 0 0012.031 2zm5.821 14.136c-.244.686-1.418 1.31-1.953 1.394-.501.079-1.153.112-1.862-.113-.429-.136-.979-.318-1.683-.621-2.961-1.279-4.895-4.262-5.044-4.46-.148-.198-1.203-1.601-1.203-3.055s.762-2.168 1.033-2.465c.271-.297.591-.371.788-.371.197 0 .394.002.567.01.182.008.426-.069.666.508.244.585.832 2.027.905 2.175.074.148.123.321.025.519-.099.198-.148.321-.296.494-.148.173-.312.387-.446.519-.148.148-.303.309-.13.606.173.296.768 1.267 1.649 2.052 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.642-.074.173-.197.741-.864.939-1.161.197-.296.394-.247.666-.148.271.099 1.726.814 2.022.962.296.148.494.222.567.345.074.124.074.716-.17 1.402z" />
+              </svg>
+              Enviar Pedido por WhatsApp
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="bg-navy text-slate-300 mt-12 border-t border-navy-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <p class="font-extrabold text-white">COMERCIALIZADORA LINARES</p>
+        <p class="text-slate-400">Distribuidora de Frutas y Verduras • Mayoreo desde 50 kg</p>
+      </div>
+      <div class="text-center sm:text-right">
+        <p class="font-semibold text-white">Teléfono / WhatsApp: <span class="text-amber-300">461 504 2774</span></p>
+        <p class="text-slate-400">Precios sujetos a cambios diarios según mercado.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <a
+    href="https://wa.me/524615042774?text=Hola%20Comercializadora%20Linares%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20sus%20frutas%20y%20verduras."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp al 461 504 2774"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-forest hover:bg-forest-dark text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.483 1.336 5.002L2 22l5.164-1.355a9.923 9.923 0 004.867 1.242h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.664-1.038-5.169-2.922-7.053A9.907 9.907 0 0012.031 2zm5.821 14.136c-.244.686-1.418 1.31-1.953 1.394-.501.079-1.153.112-1.862-.113-.429-.136-.979-.318-1.683-.621-2.961-1.279-4.895-4.262-5.044-4.46-.148-.198-1.203-1.601-1.203-3.055s.762-2.168 1.033-2.465c.271-.297.591-.371.788-.371.197 0 .394.002.567.01.182.008.426-.069.666.508.244.585.832 2.027.905 2.175.074.148.123.321.025.519-.099.198-.148.321-.296.494-.148.173-.312.387-.446.519-.148.148-.303.309-.13.606.173.296.768 1.267 1.649 2.052 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.642-.074.173-.197.741-.864.939-1.161.197-.296.394-.247.666-.148.271.099 1.726.814 2.022.962.296.148.494.222.567.345.074.124.074.716-.17 1.402z" />
+    </svg>
+  </a>
+
+  <script>
+    const safeLS = {
+      getItem(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      setItem(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+      removeItem(k) { try { localStorage.removeItem(k); } catch (e) {} },
+    };
+    /**
+     * ============================================================================
+     * COMERCIALIZADORA LINARES - Lógica de Búsqueda, Catálogo, Mayoreo y Sheets
+     * ============================================================================
+     */
+
+    const WHATSAPP_NUMBER = '524615042774';
+    const WHOLESALE_THRESHOLD_KG = 50;
+    const STORAGE_KEY_URL = 'linares_sheets_csv_url_v1';
+    const STORAGE_KEY_DATA = 'linares_catalog_data_v1';
+    const STORAGE_KEY_DATE = 'linares_price_date_v1';
+
+    // Catálogo base con los 67 productos exactos del PDF (fecha 10/12/2026)
+    const INITIAL_PRODUCTS = [
+      { id: 1, name: 'PLÁTANO', wholesale: 12, retail: 14, unit: 'kg', category: 'Frutas' },
+      { id: 2, name: 'C.RABO LIMPIA', wholesale: 18, retail: 20, unit: 'kg', category: 'Verduras' },
+      { id: 3, name: 'C.RABO SUCIA', wholesale: 15, retail: 17, unit: 'kg', category: 'Verduras' },
+      { id: 4, name: 'C.BLANCA', wholesale: 19, retail: 21, unit: 'kg', category: 'Verduras' },
+      { id: 5, name: 'C.MORADA', wholesale: 31, retail: 33, unit: 'kg', category: 'Verduras' },
+      { id: 6, name: 'CHAYOTE', wholesale: 30, retail: 33, unit: 'kg', category: 'Verduras' },
+      { id: 7, name: 'CALABAZA', wholesale: 30, retail: 33, unit: 'kg', category: 'Verduras' },
+      { id: 8, name: 'ZANAHORIA', wholesale: 12, retail: 14, unit: 'kg', category: 'Verduras' },
+      { id: 9, name: 'LIMÓN', wholesale: 27, retail: 29, unit: 'kg', category: 'Frutas' },
+      { id: 10, name: 'TOMATE', wholesale: 21, retail: 23, unit: 'kg', category: 'Verduras' },
+      { id: 11, name: 'DOMINICO', wholesale: 27, retail: 30, unit: 'kg', category: 'Frutas' },
+      { id: 12, name: 'LECHUGA', wholesale: 13, retail: 15, unit: 'c/u', category: 'Verduras' },
+      { id: 13, name: 'POBLANO', wholesale: 53, retail: 55, unit: 'kg', category: 'Chiles' },
+      { id: 14, name: 'SERRANO', wholesale: 38, retail: 40, unit: 'kg', category: 'Chiles' },
+      { id: 15, name: 'JALAPEÑO', wholesale: 33, retail: 35, unit: 'kg', category: 'Chiles' },
+      { id: 16, name: 'CALORO', wholesale: 43, retail: 50, unit: 'kg', category: 'Chiles' },
+      { id: 17, name: 'UNGARO', wholesale: 43, retail: 50, unit: 'kg', category: 'Chiles' },
+      { id: 18, name: 'PEPINO', wholesale: 19, retail: 21, unit: 'kg', category: 'Verduras' },
+      { id: 19, name: 'PAPA', wholesale: 36, retail: 38, unit: 'kg', category: 'Verduras' },
+      { id: 20, name: 'BRÓCOLI', wholesale: 21, retail: 24, unit: 'kg', category: 'Verduras' },
+      { id: 21, name: 'JITOMATE', wholesale: 75, retail: 80, unit: 'kg', category: 'Verduras' },
+      { id: 22, name: 'SANDÍA', wholesale: 17, retail: 19, unit: 'kg', category: 'Frutas' },
+      { id: 23, name: 'SANDÍA PERSO', wholesale: 19, retail: 21, unit: 'kg', category: 'Frutas' },
+      { id: 24, name: 'HABANERO', wholesale: 110, retail: 120, unit: 'kg', category: 'Chiles' },
+      { id: 25, name: 'MORRON', wholesale: 53, retail: 55, unit: 'kg', category: 'Chiles' },
+      { id: 26, name: 'PEPINILLO', wholesale: 28, retail: 30, unit: 'kg', category: 'Verduras' },
+      { id: 27, name: 'PAPA CAMBRA', wholesale: 33, retail: 35, unit: 'kg', category: 'Verduras' },
+      { id: 28, name: 'KIWI', wholesale: 110, retail: 120, unit: 'kg', category: 'Frutas' },
+      { id: 29, name: 'GUAYABA', wholesale: 30, retail: 35, unit: 'kg', category: 'Frutas' },
+      { id: 30, name: 'TECOJOTE', wholesale: 45, retail: 48, unit: 'kg', category: 'Frutas' },
+      { id: 31, name: 'MANDARINA', wholesale: 33, retail: 35, unit: 'kg', category: 'Frutas' },
+      { id: 32, name: 'COL', wholesale: 27, retail: 29, unit: 'c/u', category: 'Verduras' },
+      { id: 33, name: 'PAPAYA', wholesale: 23, retail: 25, unit: 'kg', category: 'Frutas' },
+      { id: 34, name: 'GOLDEN', wholesale: 68, retail: 70, unit: 'kg', category: 'Frutas' },
+      { id: 35, name: 'RED', wholesale: 50, retail: 55, unit: 'kg', category: 'Frutas' },
+      { id: 36, name: 'MANGO', wholesale: 80, retail: 90, unit: 'kg', category: 'Frutas' },
+      { id: 37, name: 'JÍCAMA', wholesale: 12, retail: 15, unit: 'kg', category: 'Frutas' },
+      { id: 38, name: 'MELÓN CHINO', wholesale: 21, retail: 23, unit: 'kg', category: 'Frutas' },
+      { id: 39, name: 'MELÓN VERDE', wholesale: 19, retail: 21, unit: 'kg', category: 'Frutas' },
+      { id: 40, name: 'NARANJA', wholesale: 18, retail: 20, unit: 'kg', category: 'Frutas' },
+      { id: 41, name: 'TORONJA', wholesale: 22, retail: 24, unit: 'kg', category: 'Frutas' },
+      { id: 42, name: 'M.VERDE', wholesale: 33, retail: 35, unit: 'kg', category: 'Frutas' },
+      { id: 43, name: 'M.ROJA', wholesale: 38, retail: 40, unit: 'kg', category: 'Frutas' },
+      { id: 44, name: 'PERA', wholesale: 55, retail: 60, unit: 'kg', category: 'Frutas' },
+      { id: 45, name: 'GRANY', wholesale: 65, retail: 70, unit: 'kg', category: 'Frutas' },
+      { id: 46, name: 'PIÑA', wholesale: 19, retail: 21, unit: 'kg', category: 'Frutas' },
+      { id: 47, name: 'UVA', wholesale: 135, retail: 145, unit: 'kg', category: 'Frutas' },
+      { id: 48, name: 'BERRY', wholesale: 40, retail: 45, unit: 'c/u', category: 'Frutas' },
+      { id: 49, name: 'ZARZAMORA', wholesale: 30, retail: 35, unit: 'c/u', category: 'Frutas' },
+      { id: 50, name: 'FRAMBUESA', wholesale: 30, retail: 35, unit: 'c/u', category: 'Frutas' },
+      { id: 51, name: 'FRESA', wholesale: 80, retail: 85, unit: 'kg', category: 'Frutas' },
+      { id: 52, name: 'FRESA DOMO', wholesale: 60, retail: 65, unit: 'c/u', category: 'Frutas' },
+      { id: 53, name: 'JENGIBRE', wholesale: 110, retail: 120, unit: 'kg', category: 'Especiales' },
+      { id: 54, name: 'CÚRCUMA', wholesale: 110, retail: 120, unit: 'kg', category: 'Especiales' },
+      { id: 55, name: 'XOCONOXTLE', wholesale: 45, retail: 55, unit: 'kg', category: 'Especiales' },
+      { id: 56, name: 'ELOTE B', wholesale: 12, retail: 14, unit: 'c/u', category: 'Verduras' },
+      { id: 57, name: 'ELOTE A', wholesale: 16, retail: 18, unit: 'c/u', category: 'Verduras' },
+      { id: 58, name: 'CHAMPIÑÓN', wholesale: 95, retail: 100, unit: 'kg', category: 'Especiales' },
+      { id: 59, name: 'NOPAL', wholesale: 55, retail: 60, unit: 'kg', category: 'Verduras' },
+      { id: 60, name: 'CHÍCHARO', wholesale: 50, retail: 55, unit: 'kg', category: 'Verduras' },
+      { id: 61, name: 'EJOTE', wholesale: 40, retail: 45, unit: 'kg', category: 'Verduras' },
+      { id: 62, name: 'APIO', wholesale: 35, retail: 40, unit: 'c/u', category: 'Hierbas' },
+      { id: 63, name: 'C.CAMBRAY', wholesale: 30, retail: 35, unit: 'c/u', category: 'Hierbas' },
+      { id: 64, name: 'LECHUGAS F', wholesale: 20, retail: 25, unit: 'c/u', category: 'Verduras' },
+      { id: 65, name: 'RÁBANO', wholesale: 30, retail: 35, unit: 'c/u', category: 'Hierbas' },
+      { id: 66, name: 'BETABEL', wholesale: 120, retail: 140, unit: 'c/u', category: 'Especiales' },
+      { id: 67, name: 'CILANTRO', wholesale: 30, retail: 40, unit: 'c/u', category: 'Hierbas' },
+    ];
+
+    const CATEGORIES = ['Todos', 'Frutas', 'Verduras', 'Chiles', 'Hierbas', 'Especiales'];
+
+    // Estado de la aplicación
+    let products = INITIAL_PRODUCTS.map((p) => ({ ...p }));
+    let priceDate = '10/12/2026';
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let cart = {};
+
+    /**
+     * Normaliza texto eliminando diacríticos/acentos y convirtiendo a minúsculas
+     * para búsquedas insensibles a mayúsculas y tildes (ej. "platano" -> "PLÁTANO").
+     */
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function loadProducts() {
+      try {
+        const saved = safeLS.getItem(STORAGE_KEY_DATA);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (err) {
+        console.warn('Error cargando productos guardados:', err);
+      }
+      return INITIAL_PRODUCTS.map((p) => ({ ...p }));
+    }
+
+    function saveProducts() {
+      try {
+        safeLS.setItem(STORAGE_KEY_DATA, JSON.stringify(products));
+        safeLS.setItem(STORAGE_KEY_DATE, priceDate);
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+    }
+
+    function inferCategory(name, existingCategory) {
+      if (existingCategory && CATEGORIES.includes(existingCategory)) return existingCategory;
+      const n = normalizeText(name).toUpperCase();
+      if (['POBLANO', 'SERRANO', 'JALAPENO', 'CALORO', 'UNGARO', 'HABANERO', 'MORRON', 'CHILE'].some((k) => n.includes(k))) {
+        return 'Chiles';
+      }
+      if (['CILANTRO', 'APIO', 'CAMBRAY', 'RABANO', 'PEREJIL', 'HIERBA'].some((k) => n.includes(k))) {
+        return 'Hierbas';
+      }
+      if (['JENGIBRE', 'CURCUMA', 'XOCONOXTLE', 'CHAMPI', 'BETABEL'].some((k) => n.includes(k))) {
+        return 'Especiales';
+      }
+      if ([
+        'PLATANO', 'LIMON', 'DOMINICO', 'SANDIA', 'KIWI', 'GUAYABA',
+        'TECOJOTE', 'MANDARINA', 'PAPAYA', 'GOLDEN', 'RED', 'MANGO', 'JICAMA',
+        'MELON', 'NARANJA', 'TORONJA', 'M.VERDE', 'M.ROJA', 'PERA', 'GRANY', 'PINA',
+        'UVA', 'BERRY', 'ZARZAMORA', 'FRAMBUESA', 'FRESA'
+      ].some((k) => n.includes(k))) {
+        return 'Frutas';
+      }
+      return 'Verduras';
+    }
+
+    function formatMoney(amount) {
+      return Number(amount || 0).toLocaleString('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 2,
+      });
+    }
+
+    function formatQty(qty) {
+      return Number.isInteger(qty) ? String(qty) : qty.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function computeCartTotals() {
+      let totalWeightKg = 0;
+      let totalUnitsCount = 0;
+      let itemCount = 0;
+
+      for (const [idStr, qty] of Object.entries(cart)) {
+        const q = Number(qty) || 0;
+        if (q <= 0) continue;
+        const prod = products.find((p) => p.id === Number(idStr));
+        if (!prod) continue;
+
+        itemCount += 1;
+        totalUnitsCount += q;
+        totalWeightKg += q;
+      }
+
+      const isWholesale = totalWeightKg >= WHOLESALE_THRESHOLD_KG;
+
+      let subtotalActive = 0;
+      let subtotalRetail = 0;
+      const lines = [];
+
+      for (const [idStr, qty] of Object.entries(cart)) {
+        const q = Number(qty) || 0;
+        if (q <= 0) continue;
+        const prod = products.find((p) => p.id === Number(idStr));
+        if (!prod) continue;
+
+        const unitPrice = isWholesale ? prod.wholesale : prod.retail;
+        const lineTotal = unitPrice * q;
+        const lineRetailTotal = prod.retail * q;
+
+        subtotalActive += lineTotal;
+        subtotalRetail += lineRetailTotal;
+
+        lines.push({
+          product: prod,
+          qty: q,
+          unitPrice,
+          lineTotal,
+          lineRetailTotal,
+        });
+      }
+
+      const savings = Math.max(0, subtotalRetail - subtotalActive);
+      const remainingKg = Math.max(0, WHOLESALE_THRESHOLD_KG - totalWeightKg);
+      const progressPct = Math.min(100, (totalWeightKg / WHOLESALE_THRESHOLD_KG) * 100);
+
+      return {
+        lines,
+        itemCount,
+        totalWeightKg,
+        totalUnitsCount,
+        isWholesale,
+        subtotalActive,
+        savings,
+        remainingKg,
+        progressPct,
+      };
+    }
+
+    // Renderizar pestañas de categorías con conteo dinámico de artículos
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      const normalizedQuery = normalizeText(searchQuery);
+
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        // Contamos cuántos artículos coinciden en esta categoría con la búsqueda actual
+        const count = products.filter((p) => {
+          const matchesCat = cat === 'Todos' || p.category === cat;
+          const matchesText =
+            !normalizedQuery ||
+            normalizeText(p.name).includes(normalizedQuery) ||
+            normalizeText(p.category).includes(normalizedQuery);
+          return matchesCat && matchesText;
+        }).length;
+
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="category-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+              active
+                ? 'bg-forest text-white shadow-xs'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${
+              active ? 'bg-white/20 text-white' : 'bg-white text-slate-600'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.category-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    // Filtrar productos por categoría y búsqueda insensible a acentos/mayúsculas
+    function getFilteredProducts() {
+      const normalizedQuery = normalizeText(searchQuery);
+      return products.filter((p) => {
+        const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
+        const matchesQuery =
+          !normalizedQuery ||
+          normalizeText(p.name).includes(normalizedQuery) ||
+          normalizeText(p.category).includes(normalizedQuery);
+        return matchesCat && matchesQuery;
+      });
+    }
+
+    // Renderizar catálogo de productos
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const visibleCountEl = document.getElementById('visibleCount');
+      const totalCountEl = document.getElementById('totalCount');
+
+      const filtered = getFilteredProducts();
+      totalCountEl.textContent = products.length;
+      visibleCountEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const { isWholesale } = computeCartTotals();
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const currentQty = cart[p.id] || 0;
+          const activePrice = isWholesale ? p.wholesale : p.retail;
+          const step = p.unit === 'kg' ? 0.5 : 1;
+
+          return `
+            <article class="bg-white rounded-2xl border ${
+              currentQty > 0 ? 'border-forest ring-1 ring-forest/30' : 'border-slate-200/90'
+            } p-4 flex flex-col justify-between shadow-2xs hover:shadow-sm transition-all">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface text-slate-600 border border-slate-200/70">
+                    ${p.category}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-400">por ${p.unit}</span>
+                </div>
+
+                <h4 class="mt-2.5 text-base font-extrabold text-navy tracking-tight">
+                  ${p.name}
+                </h4>
+
+                <!-- Precios Mayoreo / Menudeo -->
+                <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
+                  <div class="p-2 rounded-xl border ${
+                    isWholesale
+                      ? 'bg-forest-light border-forest/40 text-forest-dark'
+                      : 'bg-surface border-slate-200/70 text-slate-600'
+                  }">
+                    <div class="font-semibold opacity-80">Mayoreo (+50kg)</div>
+                    <div class="text-sm font-black mt-0.5">$${p.wholesale} <span class="font-normal text-[11px]">/${p.unit}</span></div>
+                  </div>
+                  <div class="p-2 rounded-xl border ${
+                    !isWholesale
+                      ? 'bg-citrus-light/70 border-citrus/40 text-navy'
+                      : 'bg-surface border-slate-200/70 text-slate-600'
+                  }">
+                    <div class="font-semibold opacity-80">Menudeo</div>
+                    <div class="text-sm font-black mt-0.5">$${p.retail} <span class="font-normal text-[11px]">/${p.unit}</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controles de Cantidad -->
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center bg-surface border border-slate-200 rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    data-action="dec"
+                    data-id="${p.id}"
+                    data-step="${step}"
+                    aria-label="Disminuir cantidad de ${p.name}"
+                    class="qty-btn w-9 h-9 flex items-center justify-center font-bold text-navy hover:bg-slate-200/70 transition cursor-pointer"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="${currentQty > 0 ? currentQty : ''}"
+                    placeholder="0"
+                    data-id="${p.id}"
+                    aria-label="Cantidad de ${p.name}"
+                    class="qty-input w-14 h-9 text-center text-sm font-extrabold text-navy bg-transparent focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    data-action="inc"
+                    data-id="${p.id}"
+                    data-step="${step}"
+                    aria-label="Aumentar cantidad de ${p.name}"
+                    class="qty-btn w-9 h-9 flex items-center justify-center font-bold text-navy hover:bg-slate-200/70 transition cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  data-action="quick-add"
+                  data-id="${p.id}"
+                  data-step="${p.unit === 'kg' ? 5 : 5}"
+                  class="quick-add-btn px-3 py-2 rounded-xl text-xs font-bold bg-citrus hover:bg-citrus-hover text-white transition cursor-pointer"
+                >
+                  ${currentQty > 0 ? `Subtotal $${(currentQty * activePrice).toFixed(0)}` : '+ Agregar'}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      bindProductCardEvents();
+    }
+
+    function bindProductCardEvents() {
+      document.querySelectorAll('.qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.id);
+          const step = Number(btn.dataset.step) || 1;
+          const action = btn.dataset.action;
+          const current = Number(cart[id] || 0);
+          const next = action === 'inc' ? Number((current + step).toFixed(2)) : Math.max(0, Number((current - step).toFixed(2)));
+          setCartQuantity(id, next);
+        });
+      });
+
+      document.querySelectorAll('.qty-input').forEach((input) => {
+        input.addEventListener('change', () => {
+          const id = Number(input.dataset.id);
+          const val = parseFloat(input.value);
+          setCartQuantity(id, isNaN(val) || val < 0 ? 0 : Number(val.toFixed(2)));
+        });
+      });
+
+      document.querySelectorAll('.quick-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.id);
+          const current = Number(cart[id] || 0);
+          if (current === 0) {
+            setCartQuantity(id, 1);
+          } else {
+            document.getElementById('carritoSection').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    function setCartQuantity(productId, qty) {
+      if (!qty || qty <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = qty;
+      }
+      updateAllUI();
+    }
+
+    function renderCart() {
+      const totals = computeCartTotals();
+
+      document.getElementById('headerCartBadge').textContent = totals.itemCount;
+      document.getElementById('cartSummarySub').textContent = `${totals.itemCount} ${
+        totals.itemCount === 1 ? 'producto' : 'productos'
+      } • ${formatQty(totals.totalWeightKg)} kg`;
+
+      const statusLabel = document.getElementById('wholesaleStatusLabel');
+      const kgCounter = document.getElementById('wholesaleKgCounter');
+      const progressBar = document.getElementById('wholesaleProgressBar');
+      const wholesaleMsg = document.getElementById('wholesaleMessage');
+
+      kgCounter.textContent = `${formatQty(totals.totalWeightKg)} / ${WHOLESALE_THRESHOLD_KG} kg`;
+      progressBar.style.width = `${totals.progressPct}%`;
+
+      if (totals.isWholesale) {
+        statusLabel.textContent = 'TARIFA ACTIVA: MAYOREO';
+        statusLabel.className = 'text-forest-dark font-extrabold';
+        progressBar.className = 'h-full bg-forest transition-all duration-300 rounded-full';
+        wholesaleMsg.innerHTML = `<span class="text-forest-dark font-bold">¡TARIFA MAYOREO ACTIVADA!</span> Todos tus precios bajaron automáticamente.`;
+      } else {
+        statusLabel.textContent = 'TARIFA ACTUAL: MENUDEO';
+        statusLabel.className = 'text-navy font-extrabold';
+        progressBar.className = 'h-full bg-citrus transition-all duration-300 rounded-full';
+        wholesaleMsg.innerHTML = `Te faltan <strong class="text-navy">${formatQty(
+          totals.remainingKg
+        )} kg</strong> para activar precios de <strong class="text-forest-dark">MAYOREO</strong>.`;
+      }
+
+      const container = document.getElementById('cartItemsContainer');
+      if (totals.lines.length === 0) {
+        container.innerHTML = `
+          <div id="emptyCartMessage" class="py-8 text-center">
+            <p class="text-sm font-semibold text-slate-600">Tu carrito está vacío</p>
+            <p class="text-xs text-slate-400 mt-1">Agrega frutas o verduras desde el catálogo para armar tu pedido.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = totals.lines
+          .map(
+            (line) => `
+            <div class="py-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-extrabold text-navy truncate">${line.product.name}</p>
+                <p class="text-xs text-slate-500">
+                  ${formatQty(line.qty)} ${line.product.unit} × <strong class="text-navy">$${line.unitPrice}</strong>
+                  ${
+                    totals.isWholesale
+                      ? `<span class="line-through text-slate-400 ml-1">$${line.product.retail}</span>`
+                      : ''
+                  }
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-extrabold text-navy">${formatMoney(line.lineTotal)}</span>
+                <button
+                  type="button"
+                  data-remove-id="${line.product.id}"
+                  aria-label="Quitar ${line.product.name}"
+                  class="remove-item-btn text-slate-400 hover:text-red-600 p-1 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        container.querySelectorAll('.remove-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setCartQuantity(Number(btn.dataset.removeId), 0);
+          });
+        });
+      }
+
+      const savingsRow = document.getElementById('savingsRow');
+      const savingsAmount = document.getElementById('savingsAmount');
+      if (totals.isWholesale && totals.savings > 0) {
+        savingsRow.classList.remove('hidden');
+        savingsAmount.textContent = formatMoney(totals.savings);
+      } else {
+        savingsRow.classList.add('hidden');
+      }
+
+      document.getElementById('totalUnitsDisplay').textContent = `${formatQty(totals.totalWeightKg)} kg/u`;
+      document.getElementById('grandTotalDisplay').textContent = formatMoney(totals.subtotalActive);
+    }
+
+    function updateAllUI() {
+      document.getElementById('priceDateBadge').textContent = `Precios actualizados: ${priceDate}`;
+      renderCategoryTabs();
+      renderCart();
+      renderProducts();
+    }
+
+    /**
+     * ============================================================================
+     * SINCRONIZACIÓN CON GOOGLE SHEETS (CSV)
+     * ============================================================================
+     */
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parsePriceNumber(raw) {
+      if (!raw) return NaN;
+      const cleaned = String(raw).replace(/[^0-9.]/g, '');
+      return parseFloat(cleaned);
+    }
+
+    function parseSheetCSV(csvText) {
+      const lines = csvText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      if (lines.length < 2) {
+        throw new Error('El archivo CSV no contiene suficientes filas.');
+      }
+
+      const headers = parseCSVLine(lines[0]).map((h) => h.toUpperCase());
+      const prodIdx = headers.findIndex((h) => h.includes('PRODUCTO') || h.includes('NOMBRE'));
+      const wholeIdx = headers.findIndex((h) => h.includes('MAYOREO') || h.includes('C. MAYOREO'));
+      const retailIdx = headers.findIndex((h) => h.includes('MENUDEO') || h.includes('C. MENUDEO'));
+      const unitIdx = headers.findIndex((h) => h.includes('UNIDAD') || h.includes('UNIT'));
+      const catIdx = headers.findIndex((h) => h.includes('CATEGORIA') || h.includes('CATEGORÍA'));
+      const dateIdx = headers.findIndex((h) => h.includes('FECHA'));
+
+      if (prodIdx === -1 || wholeIdx === -1 || retailIdx === -1) {
+        throw new Error('Asegúrate de tener encabezados PRODUCTO, C. MAYOREO y C. MENUDEO.');
+      }
+
+      const updatedList = [];
+      let detectedDate = null;
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCSVLine(lines[i]);
+        const name = (cols[prodIdx] || '').toUpperCase();
+        const wholesale = parsePriceNumber(cols[wholeIdx]);
+        const retail = parsePriceNumber(cols[retailIdx]);
+
+        if (!name || isNaN(wholesale) || isNaN(retail)) continue;
+
+        if (!detectedDate && dateIdx !== -1 && cols[dateIdx]) {
+          detectedDate = cols[dateIdx];
+        }
+
+        const existing = products.find((p) => p.name.toUpperCase() === name);
+        let unit = existing ? existing.unit : 'kg';
+        if (unitIdx !== -1 && cols[unitIdx]) {
+          const u = cols[unitIdx].toLowerCase();
+          unit = u.includes('c/u') || u.includes('pza') || u.includes('pieza') || u.includes('manojo') ? 'c/u' : 'kg';
+        }
+
+        const rawCat = catIdx !== -1 ? cols[catIdx] : existing?.category;
+        const category = inferCategory(name, rawCat);
+
+        updatedList.push({
+          id: existing ? existing.id : i + 1000,
+          name,
+          wholesale,
+          retail,
+          unit,
+          category,
+        });
+      }
+
+      if (updatedList.length === 0) {
+        throw new Error('No se encontraron filas válidas de productos con precios.');
+      }
+
+      return { items: updatedList, date: detectedDate };
+    }
+
+    function showSheetsStatus(message, isError = false) {
+      const box = document.getElementById('sheetsStatusBox');
+      box.textContent = message;
+      box.className = `text-xs font-semibold p-3 rounded-xl border ${
+        isError
+          ? 'bg-red-50 text-red-700 border-red-200'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      }`;
+      box.classList.remove('hidden');
+    }
+
+    async function syncFromGoogleSheets(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) {
+        showSheetsStatus('Por favor pega primero el enlace CSV público de tu Google Sheet.', true);
+        return;
+      }
+
+      const syncBtn = document.getElementById('syncNowBtn');
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Sincronizando...';
+
+      try {
+        const response = await fetch(trimmed, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`No se pudo descargar el CSV (HTTP ${response.status}). Verifica que esté publicado en la web.`);
+        }
+        const csvText = await response.text();
+        const parsed = parseSheetCSV(csvText);
+
+        products = parsed.items;
+        const todayStr = new Date().toLocaleDateString('es-MX');
+        priceDate = parsed.date || todayStr;
+        saveProducts();
+        safeLS.setItem(STORAGE_KEY_URL, trimmed);
+        updateAllUI();
+
+        showSheetsStatus(`¡Listo! Se actualizaron ${products.length} productos (Fecha: ${priceDate}).`, false);
+      } catch (err) {
+        showSheetsStatus('No se pudo sincronizar desde esta página publicada. Los precios se actualizan al editar la lista de productos.', true);
+      } finally {
+        syncBtn.disabled = false;
+        syncBtn.textContent = 'Actualizar Precios Ahora';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * ENVÍO DE PEDIDO POR WHATSAPP
+     * ============================================================================
+     */
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('orderFeedbackMsg');
+      const totals = computeCartTotals();
+
+      if (totals.lines.length === 0) {
+        feedback.textContent = 'Agrega al menos un producto al pedido antes de enviar por WhatsApp.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      if (!name || !address) {
+        feedback.textContent = 'Por favor completa tu nombre o negocio y la dirección de entrega.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      feedback.classList.add('hidden');
+
+      const tarifaTexto = totals.isWholesale ? 'MAYOREO (+50 kg)' : 'MENUDEO';
+      const linesText = totals.lines
+        .map(
+          (l) =>
+            `• ${l.product.name}: ${formatQty(l.qty)} ${l.product.unit} x $${l.unitPrice} = ${formatMoney(l.lineTotal)}`
+        )
+        .join('\n');
+
+      const message = [
+        `*PEDIDO - COMERCIALIZADORA LINARES*`,
+        `Fecha de precios: ${priceDate}`,
+        `Tarifa aplicada: *${tarifaTexto}*`,
+        ``,
+        `*Cliente / Negocio:* ${name}`,
+        `*Dirección:* ${address}`,
+        notes ? `*Notas:* ${notes}` : null,
+        ``,
+        `*Detalle del pedido:*`,
+        linesText,
+        ``,
+        `Peso/Cantidad total: *${formatQty(totals.totalWeightKg)} kg/u*`,
+        totals.isWholesale && totals.savings > 0
+          ? `Ahorro por mayoreo: *${formatMoney(totals.savings)}*`
+          : null,
+        `*TOTAL A PAGAR: ${formatMoney(totals.subtotalActive)}*`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * ============================================================================
+     * INICIALIZACIÓN DE EVENTOS
+     * ============================================================================
+     */
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vThCT2Ve9odx3sJO6tpZkyldjzciq_w5wUpEMFx-aJcvDINotWnOZAFXXjECmnG8j_mnuQHBSPCbofJ/pub?output=csv';
+
+    // Carga los precios desde Google Sheets al abrir la página.
+    // Si falla (sin internet, hoja caída), se quedan los precios base ya incluidos.
+    async function loadPricesFromSheet() {
+      try {
+        const response = await fetch(SHEET_CSV_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const parsed = parseSheetCSV(await response.text());
+        products = parsed.items;
+        if (parsed.date) priceDate = parsed.date;
+        updateAllUI();
+      } catch (err) {
+        console.warn('Se usan los precios base. No se pudo leer la hoja:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAllUI();
+
+      // Buscador instantáneo
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderCategoryTabs();
+        renderProducts();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCategoryTabs();
+        renderProducts();
+        searchInput.focus();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        activeCategory = 'Todos';
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCategoryTabs();
+        renderProducts();
+      });
+
+      // Botón scroll al carrito
+      document.getElementById('scrollToCartBtn').addEventListener('click', () => {
+        document.getElementById('carritoSection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Vaciar carrito
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        cart = {};
+        updateAllUI();
+      });
+
+      // Formulario de WhatsApp
+      document.getElementById('whatsappOrderForm').addEventListener('submit', handleOrderSubmit);
+
+      loadPricesFromSheet();
+    });
+  </script>
+</body>
+</html>
